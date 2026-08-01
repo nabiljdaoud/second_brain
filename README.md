@@ -45,6 +45,37 @@ cp .env.example .env
 
 `uv run --env-file .env` loads the dev environment explicitly — it is not loaded automatically.
 
+## Logging
+
+Every log line uses the same four fields, separated by ` | `:
+
+```
+<time> | <level> | <module>:<function>:<line> | <message>
+```
+
+For example:
+
+```
+2026-08-01 11:26:35 | INF | secondbrain.app:main:29 | Hello from secondbrain!
+```
+
+Timestamps are second-resolution (no milliseconds) and levels are abbreviated to a
+fixed three characters, so the fields line up across lines:
+
+| Level      | Code  |
+|------------|-------|
+| `TRACE`    | `TRC` |
+| `DEBUG`    | `DBG` |
+| `INFO`     | `INF` |
+| `SUCCESS`  | `SUC` |
+| `WARNING`  | `WRN` |
+| `ERROR`    | `ERR` |
+| `CRITICAL` | `CRT` |
+
+Custom levels fall back to the first three characters of the level name.
+
+The console output is colored; the log file is plain text.
+
 ## Testing
 
 Run tests:
